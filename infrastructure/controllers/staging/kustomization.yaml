@@ -9,3 +9,4 @@ resources:
   - immich
   - nvidia-device-plugin
   - kube-vip
+  - traefik-ha
