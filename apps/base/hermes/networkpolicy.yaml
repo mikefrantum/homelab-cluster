@@ -22,6 +22,19 @@ spec:
           port: 53
         - protocol: TCP
           port: 53
+    # In-cluster API (ClusterIP) + k3s apiserver after kube-proxy DNAT
+    - to:
+        - ipBlock:
+            cidr: 10.43.0.1/32
+      ports:
+        - protocol: TCP
+          port: 443
+    - to:
+        - ipBlock:
+            cidr: 10.10.10.0/24
+      ports:
+        - protocol: TCP
+          port: 6443
     - to:
         - namespaceSelector:
             matchLabels:

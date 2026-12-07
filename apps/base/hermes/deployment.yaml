@@ -26,6 +26,8 @@ spec:
           - 100
       imagePullSecrets:
         - name: forgejo-registry
+      serviceAccountName: hermes
+      automountServiceAccountToken: true
       containers:
         - name: hermes
           image: docker.io/nousresearch/hermes-agent:v0.23.6

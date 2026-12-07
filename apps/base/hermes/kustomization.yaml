@@ -4,6 +4,7 @@ namespace: hermes
 resources:
   - namespace.yaml
   - storage.yaml
+  - rbac.yaml
   - deployment.yaml
   - service.yaml
   - networkpolicy.yaml
