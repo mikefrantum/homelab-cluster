@@ -10,6 +10,7 @@ resources:
   - dashboard-secret.yaml
   - radicale-secret.yaml
   - unifi-secret.yaml
+  - hass-secret.yaml
   - ingress.yaml
 patches:
   - patch: |-
@@ -34,6 +35,8 @@ patches:
                       name: radicale-credentials
                   - secretRef:
                       name: unifi-credentials
+                  - secretRef:
+                      name: hass-credentials
               - name: hermes-serve
                 envFrom:
                   - secretRef:
@@ -48,3 +51,5 @@ patches:
                       name: radicale-credentials
                   - secretRef:
                       name: unifi-credentials
+                  - secretRef:
+                      name: hass-credentials
