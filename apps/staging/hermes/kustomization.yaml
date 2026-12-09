@@ -9,6 +9,7 @@ resources:
   - vault-git.enc.yaml
   - dashboard-secret.yaml
   - radicale-secret.yaml
+  - unifi-secret.yaml
   - ingress.yaml
 patches:
   - patch: |-
@@ -31,6 +32,8 @@ patches:
                       name: vault-git
                   - secretRef:
                       name: radicale-credentials
+                  - secretRef:
+                      name: unifi-credentials
               - name: hermes-serve
                 envFrom:
                   - secretRef:
@@ -43,3 +46,5 @@ patches:
                       name: hermes-dashboard-auth
                   - secretRef:
                       name: radicale-credentials
+                  - secretRef:
+                      name: unifi-credentials
