@@ -1,0 +1,34 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sabnzbd-xff-init
+  namespace: media
+data:
+  10-xff-inet.sh: |
+    #!/bin/bash
+    # Cloudflared sets X-Forwarded-For. SABnzbd 5.2+ refuses that unless
+    # verify_xff_header is on; then the real client is a public IP, so
+    # inet_exposure must allow the web UI (5 = full UI, login for external).
+    set -euo pipefail
+    INI=/config/sabnzbd.ini
+    [ -f "$INI" ] || exit 0
+    python3 - <<'PY'
+    import re
+    from pathlib import Path
+
+    p = Path("/config/sabnzbd.ini")
+    text = p.read_text()
+
+    def upsert(src: str, key: str, value: str) -> str:
+        pat = re.compile(rf"(?m)^{re.escape(key)}\s*=.*$")
+        line = f"{key} = {value}"
+        if pat.search(src):
+            return pat.sub(line, src, count=1)
+        if "[misc]" in src:
+            return src.replace("[misc]", f"[misc]\n{line}", 1)
+        return src + f"\n[misc]\n{line}\n"
+
+    text = upsert(text, "verify_xff_header", "1")
+    text = upsert(text, "inet_exposure", "5")
+    p.write_text(text)
+    PY
