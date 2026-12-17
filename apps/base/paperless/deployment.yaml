@@ -63,6 +63,8 @@ spec:
               value: "America/Denver"
             - name: PAPERLESS_URL
               value: "https://paperless.nohermosa.com"
+            - name: PAPERLESS_ALLOWED_HOSTS
+              value: "paperless.nohermosa.com,paperless.lab.nohermosa.com"
             - name: PAPERLESS_TASK_WORKERS
               value: "2"
             - name: PAPERLESS_THREADS_PER_WORKER
