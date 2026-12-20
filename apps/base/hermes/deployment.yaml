@@ -49,6 +49,26 @@ spec:
               memory: 2Gi
             limits:
               memory: 6Gi
+          # Cron ticker lives in this container. If it stops writing
+          # ticker_last_success, jobs like DFL Friday never fire while the
+          # pod still looks Ready. Restart the gateway so the scheduler
+          # comes back; startup Telegram is the alert.
+          startupProbe:
+            exec:
+              command:
+                - /opt/hermes/.venv/bin/python
+                - -c
+                - import time, pathlib; p = pathlib.Path("/opt/data/cron/ticker_last_success"); raise SystemExit(0 if p.exists() and time.time() - float(p.read_text().split()[0]) < 300 else 1)
+            periodSeconds: 10
+            failureThreshold: 60
+          livenessProbe:
+            exec:
+              command:
+                - /opt/hermes/.venv/bin/python
+                - -c
+                - import time, pathlib; p = pathlib.Path("/opt/data/cron/ticker_last_success"); raise SystemExit(0 if p.exists() and time.time() - float(p.read_text().split()[0]) < 600 else 1)
+            periodSeconds: 60
+            failureThreshold: 3
           volumeMounts:
             - name: state
               mountPath: /opt/data
