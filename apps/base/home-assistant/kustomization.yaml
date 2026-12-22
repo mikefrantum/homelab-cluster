@@ -5,3 +5,11 @@ resources:
   - deployment.yaml
   - service.yaml
   - pvc.yaml
+configMapGenerator:
+  - name: ha-ambient-weather
+    namespace: homeassistant
+    files:
+      - ambient_weather.yaml=ambient-weather.yaml
+      - seed.py=seed-packages.py
+    options:
+      disableNameSuffixHash: true
