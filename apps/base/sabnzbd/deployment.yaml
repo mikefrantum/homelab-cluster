@@ -33,7 +33,7 @@ spec:
               sysctl -w net.ipv4.conf.all.src_valid_mark=1
       containers:
         - name: gluetun
-          image: qmcgaw/gluetun:v3.41.3
+          image: qmcgaw/gluetun:v3.41.4
           securityContext:
             capabilities:
               add:
