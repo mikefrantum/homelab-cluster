@@ -15,8 +15,6 @@ spec:
       labels:
         app: qbittorrent
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: server2
       initContainers:
         - name: sysctls
           image: busybox:1.38

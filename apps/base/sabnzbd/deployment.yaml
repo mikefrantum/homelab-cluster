@@ -15,8 +15,6 @@ spec:
       labels:
         app: sabnzbd
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: server2
       dnsConfig:
         options:
           - name: ndots
