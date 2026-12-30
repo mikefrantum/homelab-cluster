@@ -26,7 +26,7 @@ spec:
         kubernetes.io/hostname: server0
       initContainers:
         - name: seed-ambient-weather
-          image: ghcr.io/home-assistant/home-assistant:2026.12.3
+          image: ghcr.io/home-assistant/home-assistant:2026.12.4
           command: ["python3", "/seed/seed.py"]
           volumeMounts:
             - name: config
@@ -36,7 +36,7 @@ spec:
               readOnly: true
       containers:
         - name: homeassistant
-          image: ghcr.io/home-assistant/home-assistant:2026.12.3
+          image: ghcr.io/home-assistant/home-assistant:2026.12.4
           securityContext:
             # Needed for multicast discovery and optional USB passthrough; tighten later if HA stays config-only.
             privileged: true
