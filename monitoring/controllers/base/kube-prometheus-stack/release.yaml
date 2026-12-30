@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: kube-prometheus-stack
-      version: "96.x"
+      version: "94.x"
       sourceRef:
         kind: HelmRepository
         name: kube-prometheus-stack
@@ -63,16 +63,16 @@ spec:
       templateFiles:
         telegram.tmpl: |-
           {{ define "telegram.message" }}
-          {{- range .Alerts }}
-          {{ if eq .Status "firing" }}{{ if eq .Labels.severity "critical" }}🔴{{ else }}🟠{{ end }}{{ else }}✅{{ end }} <b>{{ .Labels.alertname }}</b>{{ if .Labels.namespace }} · {{ .Labels.namespace }}{{ end }}
-          {{ .Annotations.summary | html }}
-          {{- if and (eq .Status "firing") .Annotations.description }}
-          <i>{{ .Annotations.description | html }}</i>
+          {{- $n := len .Alerts }}
+          {{- range $i, $a := .Alerts }}
+          {{- if lt $i 8 }}
+          {{ if eq $a.Status "firing" }}{{ if eq $a.Labels.severity "critical" }}🔴{{ else }}🟠{{ end }}{{ else }}✅{{ end }} <b>{{ $a.Labels.alertname }}</b>{{ if $a.Labels.namespace }} · {{ $a.Labels.namespace }}{{ end }}{{ if $a.Labels.pod }} · {{ $a.Labels.pod }}{{ end }}
+          {{ with $a.Annotations.summary }}{{ . | html }}{{ end }}
           {{- end }}
-          {{- if and (eq .Status "firing") .Annotations.runbook_url }}
-          <a href="{{ .Annotations.runbook_url }}">runbook</a>
           {{- end }}
-          {{ end }}
+          {{- if gt $n 8 }}
+          … +{{ $n }} alerts in this group (Telegram 4096 cap)
+          {{- end }}
           {{- end }}
       alertmanagerSpec:
         secrets:
