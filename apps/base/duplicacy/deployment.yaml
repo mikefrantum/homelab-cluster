@@ -23,10 +23,12 @@ spec:
         - name: duplicacy
           image: saspus/duplicacy-web:v1.8.3
           env:
+            # Root so NFS RO of vault (mike:mike / prances:prances) is readable.
+            # Storage on tank is chown 99:100; root can still write with no_root_squash.
             - name: USR_ID
-              value: "99"
+              value: "0"
             - name: GRP_ID
-              value: "100"
+              value: "0"
             - name: TZ
               value: "America/Denver"
           ports:
@@ -38,11 +40,17 @@ spec:
               mountPath: /logs
             - name: cache
               mountPath: /cache
-          # NOTE: no backup source volumes mounted yet (e.g. /backuproot).
-          # Mike wants this installed and running first -- NFS mounts for
-          # actual data to back up get wired in later. See
-          # homelab-app-deployment skill references/arr-stack.md for the
-          # direct-NFS-mount pattern used by every other app once ready.
+            - name: source-mike
+              mountPath: /source/MikeDrive
+              readOnly: true
+            - name: source-prances
+              mountPath: /source/PrancesDrive
+              readOnly: true
+            - name: source-media
+              mountPath: /source/media
+              readOnly: true
+            - name: storage
+              mountPath: /storage
       volumes:
         - name: config
           persistentVolumeClaim:
@@ -53,3 +61,19 @@ spec:
         - name: cache
           persistentVolumeClaim:
             claimName: duplicacy-cache
+        - name: source-mike
+          nfs:
+            server: 10.10.10.14
+            path: /mnt/vault/MikeDrive
+        - name: source-prances
+          nfs:
+            server: 10.10.10.14
+            path: /mnt/vault/PrancesDrive
+        - name: source-media
+          nfs:
+            server: 10.10.10.14
+            path: /mnt/media
+        - name: storage
+          nfs:
+            server: 10.10.10.11
+            path: /mnt/tank/duplicacy
