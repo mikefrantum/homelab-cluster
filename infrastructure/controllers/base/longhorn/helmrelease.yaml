@@ -26,7 +26,8 @@ spec:
       replicaAutoBalance: best-effort
       allowRecurringJobWhileVolumeDetached: true
     defaultBackupStore:
-      backupTarget: nfs://10.10.10.11:/mnt/tank/longhorn-backups
+      # NFSv4 fsid=0 export is /export/longhorn-backups; clients mount /
+      backupTarget: nfs://10.10.10.11:/
     persistence:
       defaultClass: false
       defaultClassReplicaCount: 3
