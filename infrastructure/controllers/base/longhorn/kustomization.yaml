@@ -5,3 +5,4 @@ resources:
   - helmrepository.yaml
   - helmrelease.yaml
   - networkpolicy-allow-prometheus.yaml
+  - recurringjob-backup.yaml

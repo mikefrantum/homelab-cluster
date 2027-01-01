@@ -24,6 +24,9 @@ spec:
       storageOverProvisioningPercentage: 200
       nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
       replicaAutoBalance: best-effort
+      allowRecurringJobWhileVolumeDetached: true
+    defaultBackupStore:
+      backupTarget: nfs://10.10.10.11:/mnt/tank/longhorn-backups
     persistence:
       defaultClass: false
       defaultClassReplicaCount: 3
